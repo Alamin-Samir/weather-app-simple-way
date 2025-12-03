@@ -1,0 +1,31 @@
+<button id="btn">Load Weather</button>
+<pre id="output"></pre>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$("#btn").click(function(){
+    $.ajax({
+        type: "GET",
+        url: "https://api.openweathermap.org/data/2.5/weather?q=bogura&appid=8243a45aa40f68ea50573ad89dd40227&units=metric",
+        dataType: "json",
+        success: function(data){
+            let city = data.name;
+            let temp = data.main.temp;
+            let humidity = data.main.humidity;
+            let description = data.weather[0].description;
+            let windSpeed = data.wind.speed;
+
+            $("#output").html(
+                `City: ${city} <br>
+                 Temperature: ${temp} °C <br>
+                 Humidity: ${humidity}% <br>
+                 Weather: ${description} <br>
+                 Wind Speed: ${windSpeed} m/s`
+            );
+        },
+        error: function(){
+            $("#output").text("Error loading weather data.");
+        }
+    });
+});
+</script>
